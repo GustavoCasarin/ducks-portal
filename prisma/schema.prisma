@@ -64,6 +64,7 @@ model Usuario {
   nome           String
   email          String           @unique
   papel          Papel
+  ativo          Boolean          @default(true)
   criadoEm       DateTime         @default(now())
   atualizadoEm   DateTime         @updatedAt
   responsaveis   VinculoResponsavel[]
