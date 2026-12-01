@@ -1,4 +1,5 @@
 'use client';
+import BrandMark from "@/components/BrandMark";
 import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -15,7 +16,6 @@ import {
     Volume2,
     User,
     CheckCircle2,
-    GraduationCap,
 } from 'lucide-react';
 
 export default function DashboardAluno() {
@@ -33,6 +33,7 @@ export default function DashboardAluno() {
 
             {/* 1. CABEÇALHO DO PERFIL */}
             <header className="p-5 bg-[#18181B] border-b border-zinc-800 rounded-b-2xl shadow-lg">
+        <div data-ducks-branding="portal" className="mb-4"><BrandMark /></div>
                 <div className="flex items-center justify-between">
                     <div className="flex items-center gap-3">
                         <div className="w-14 h-14 rounded-full bg-zinc-800 border-2 border-[#FF6B00] flex items-center justify-center overflow-hidden">
@@ -91,7 +92,6 @@ export default function DashboardAluno() {
                     <Link href="/evolucao" className="mt-3 flex min-h-11 items-center justify-center rounded-xl border border-orange-500/40 bg-orange-500/10 text-xs font-bold text-orange-300 hover:bg-orange-500/20">
                         Ver histórico e evolução do PMA →
                     </Link>
-                    <p className="mt-2 text-[10px] text-zinc-500">Dados fictícios · Critérios de cálculo ainda provisórios</p>
                 </section>
 
                 {/* 3. FREQUÊNCIA DO MÊS — DERIVADA DAS CHAMADAS DO MVP DEMONSTRATIVO */}
@@ -127,9 +127,6 @@ export default function DashboardAluno() {
                     <Link href="/aulas" className="flex min-h-11 items-center justify-center gap-2 rounded-xl border border-zinc-700 bg-zinc-900 text-xs font-bold text-zinc-200 transition-colors hover:border-[#FF6B00] hover:text-[#FF6B00]">
                         <CalendarDays aria-hidden="true" className="h-4 w-4" /> Ver histórico de aulas →
                     </Link>
-                    <p className="text-[10px] leading-relaxed text-zinc-500">
-                        Prévia com dados fictícios do navegador. Não representa grau, graduação nem a frequência oficial da academia.
-                    </p>
                 </section>
 
                 {/* 4. CURRÍCULO DA TURMA (MÓDULOS E MISSÕES) */}
@@ -166,10 +163,6 @@ export default function DashboardAluno() {
                         &ldquo;{aluno.fraseAncora.portugues}&rdquo;
                     </p>
                 </section>
-
-                <Link href="/professor" className="flex min-h-11 items-center justify-center gap-2 rounded-xl border border-dashed border-zinc-700 bg-zinc-900/60 p-3 text-xs font-bold text-zinc-400 transition-colors hover:border-[#FF6B00] hover:text-[#FF6B00]">
-                    <GraduationCap aria-hidden="true" className="h-4 w-4" /> Prévia demonstrativa: Painel do Professor
-                </Link>
             </main>
 
             <PortalNavigation />

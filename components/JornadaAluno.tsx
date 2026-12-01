@@ -92,7 +92,7 @@ export default function JornadaAluno({ turmaId }: { turmaId: string }) {
 
       <p className="flex gap-2 rounded-xl border border-zinc-800 bg-zinc-900/60 p-3 text-xs leading-relaxed text-zinc-400">
         <Info aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0" />
-        A missão atual indica o planejamento da turma, não uma conquista ou avaliação individual. Esta prévia usa apenas dados fictícios salvos neste navegador.
+        A missão atual representa o planejamento da turma, não uma avaliação individual.
       </p>
     </div>
   );

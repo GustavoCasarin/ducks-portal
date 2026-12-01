@@ -23,7 +23,7 @@ function mostrar(valor: number) { return valor.toFixed(2).replace(".", ","); }
 
 export default function EvolucaoAluno() {
   const registros = useRegistrosDemo();
-  const historico = avaliacoesDeAluno(registros, "a1"); // aluno demonstrativo do portal atual
+  const historico = avaliacoesDeAluno(registros, alunoDemo.id);
   const [metrica, setMetrica] = useState<Metrica>("geral");
   const [competenciaSelecionada, setCompetenciaSelecionada] = useState<string | null>(null);
   const ultimo = historico.at(-1);
@@ -45,9 +45,6 @@ export default function EvolucaoAluno() {
         </div>
       </header>
       <main className="mx-auto max-w-xl space-y-4 px-4 py-5">
-        <div className="rounded-xl border border-amber-500/30 bg-amber-500/5 p-3 text-xs text-amber-100">
-          <strong>Demonstração com dados fictícios.</strong> Pesos do PMA ainda dependem de validação da academia. As avaliações ficam somente neste navegador.
-        </div>
         {!ultimo ? (
           <div className="rounded-2xl border border-zinc-800 bg-[#18181B] p-6 text-center text-zinc-300">Ainda não há avaliações mensais. Quando o professor registrar o primeiro PMA, o histórico aparecerá aqui.</div>
         ) : (

@@ -1,8 +1,9 @@
 "use client";
+import BrandMark from "@/components/BrandMark";
 
 import { useState } from "react";
 import Link from "next/link";
-import { BookOpenText, CalendarCheck2, ChartNoAxesCombined, Check, ClipboardCheck, Library, Medal, ShieldAlert, Users, X } from "lucide-react";
+import { BookOpenText, CalendarCheck2, ChartNoAxesCombined, Check, ClipboardCheck, Library, Medal, Users, X } from "lucide-react";
 import { turmasDemo, conteudosDiaDemo } from "@/lib/professorDemo";
 import { useMissaoAtualDaTurma } from "@/lib/jornada-turma-store";
 import { dinamicasDemo, type PlanoDemo } from "@/lib/planejamentoDemo";
@@ -49,14 +50,14 @@ export default function AulaDeHoje() {
       atualizarRegistrosDemo((r) => registrarChamada(r, turmaId, data, turma.alunos.map((x) => x.id), presencas));
       setMensagem(atual && !mesmo(presencas, atual.presencas)
         ? "Chamada corrigida. Para evitar inconsistências, o carimbo anterior dessa aula foi apagado: confirme o conteúdo novamente."
-        : "Chamada salva nesta demonstração; veja as presenças em /aulas neste navegador.");
+        : "Chamada salva. Confira a frequência em Meu Treinamento e em Minhas Aulas.");
     } catch (e) { setMensagem(e instanceof Error ? e.message : "Não foi possível salvar a chamada."); }
   }
   function salvarCarimbo() {
     if (!salva) { setMensagem("Salve a chamada antes do carimbo."); return; }
     try {
       atualizarRegistrosDemo((r) => registrarCarimbo(r, turmaId, data, conteudoId));
-      setMensagem(`Carimbo salvo para ${presentes.length} aluno(s) presente(s), somente na demonstração.`);
+      setMensagem(`Carimbo registrado para ${presentes.length} aluno(s) presente(s). Confira no Passaporte Digital.`);
     } catch (e) { setMensagem(e instanceof Error ? e.message : "Não foi possível registrar carimbos."); }
   }
   function confirmarDinamica(pl: PlanoDemo) {
@@ -66,12 +67,13 @@ export default function AulaDeHoje() {
       atualizarPlanosDemo((anteriores) => anteriores.map((p) => p.id === pl.id && p.situacao === "PLANEJADA"
         ? { ...p, situacao: "REALIZADA", realizadaEm: new Date().toISOString() } : p));
       atualizarRegistrosDemo((r) => vincularPlanoRealizado(r, turmaId, data, pl.id));
-      setMensagem("Dinâmica marcada como realizada e vinculada a esta aula demonstrativa.");
+      setMensagem("Dinâmica marcada como realizada e vinculada a esta aula.");
     } catch { setMensagem("Não foi possível confirmar a dinâmica neste navegador."); }
   }
 
   return <div className="min-h-screen bg-[#0F0F11] pb-16 text-zinc-100">
     <header className="border-b border-zinc-800 bg-[#18181B] px-4 py-5"><div className="mx-auto max-w-5xl">
+        <div data-ducks-branding="professor" className="mb-3"><BrandMark compact /></div>
       <p className="text-xs font-black tracking-[0.2em] text-[#FF6B00]">DUCKS JIU-JITSU · PROFESSOR</p>
       <h1 className="mt-1 text-2xl font-extrabold">Aula de Hoje</h1>
       <p className="mt-2 text-sm text-zinc-400">Uma rotina rápida: chamada, dinâmica realizada e carimbo. PMA permanece mensal.</p>
@@ -82,7 +84,6 @@ export default function AulaDeHoje() {
       </nav>
     </div></header>
     <main className="mx-auto max-w-5xl space-y-4 px-4 py-6">
-      <p className="flex gap-2 rounded-xl border border-amber-500/30 bg-amber-500/5 p-3 text-xs text-amber-100"><ShieldAlert className="h-4 w-4 shrink-0" /> Demonstração pública sem autenticação. Alunos e carimbos são fictícios. Os registros ficam apenas neste navegador; não use dados reais.</p>
       <section className="grid gap-3 rounded-2xl border border-zinc-800 bg-[#18181B] p-4 sm:grid-cols-2">
         <label className="text-xs font-bold text-zinc-300"><Users className="mr-1 inline h-4 w-4 text-orange-400" /> Turma
           <select value={turmaId} onChange={(e) => { setTurmaId(e.target.value); setMensagem(""); }} className="mt-2 min-h-12 w-full rounded-lg border border-zinc-700 bg-zinc-900 px-3 text-sm text-white">
@@ -137,7 +138,7 @@ export default function AulaDeHoje() {
         <button type="button" onClick={salvarCarimbo} disabled={!salva || presentes.length === 0} className="mt-3 min-h-12 w-full rounded-xl bg-[#FF6B00] px-3 font-bold text-black disabled:opacity-40">{atual?.carimbo ? "Atualizar carimbo da aula" : "Registrar carimbo"}</button>
       </section>
       {mensagem && <p role="status" className="rounded-xl border border-orange-500/30 bg-orange-500/5 p-4 text-sm text-orange-300">{mensagem}</p>}
-      <p className="text-xs text-zinc-500">No protótipo, a alteração da chamada cancela os carimbos desta aula para impedir dados divergentes. A integração segura com banco e histórico de alterações será feita depois.</p>
+      <p className="text-xs text-zinc-500">Uma correção de presença invalida o carimbo anterior da aula para evitar registros inconsistentes.</p>
     </main>
   </div>;
 }

@@ -1,3 +1,4 @@
+import BrandMark from "@/components/BrandMark";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
@@ -13,6 +14,7 @@ export default function PortalPage({ titulo, descricao, children }: PortalPagePr
   return (
     <div className="relative mx-auto min-h-screen max-w-md border-x border-zinc-800 bg-[#0F0F11] pb-28 font-sans text-zinc-100">
       <header className="rounded-b-2xl border-b border-zinc-800 bg-[#18181B] p-5 shadow-lg">
+        <div data-ducks-branding="portal" className="mb-4"><BrandMark /></div>
         <Link href="/" className="mb-4 inline-flex items-center gap-2 text-xs font-semibold text-[#FF6B00] hover:text-orange-300">
           <ArrowLeft aria-hidden="true" className="h-4 w-4" /> Voltar ao início
         </Link>

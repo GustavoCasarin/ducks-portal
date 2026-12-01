@@ -1,10 +1,11 @@
 "use client";
+import BrandMark from "@/components/BrandMark";
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import {
   ArrowLeft, BookOpenCheck, CheckCircle2, Clock3, History, Library,
-  Plus, RefreshCcw, ShieldAlert, Sparkles, XCircle,
+  Plus, RefreshCcw, Sparkles, XCircle,
 } from "lucide-react";
 import { turmasDemo } from "@/lib/professorDemo";
 import { MODULOS_PUBLICADOS } from "@/lib/catalogoJornada";
@@ -67,17 +68,17 @@ export default function PlanejamentoProfessor() {
       atualizarPlanosDemo((anteriores) => anteriores.map((p) => p.id === id && p.situacao === "PLANEJADA"
         ? { ...p, situacao, realizadaEm: situacao === "REALIZADA" ? new Date().toISOString() : undefined }
         : p));
-      setAviso(situacao === "REALIZADA" ? "Realização confirmada no histórico demonstrativo." : "Planejamento cancelado. A dinâmica continua no catálogo.");
+      setAviso(situacao === "REALIZADA" ? "Realização confirmada no histórico." : "Planejamento cancelado. A dinâmica continua no catálogo.");
     } catch {
       setAviso("Não foi possível atualizar o planejamento neste navegador.");
     }
   }
 
   function reiniciar() {
-    if (!window.confirm("Apagar somente o histórico fictício de dinâmicas deste navegador?")) return;
+    if (!window.confirm("Apagar o histórico de dinâmicas deste navegador?")) return;
     try {
       limparPlanosDemo();
-      setAviso("Histórico demonstrativo reiniciado.");
+      setAviso("Histórico reiniciado.");
     } catch {
       setAviso("Não foi possível apagar os registros deste navegador.");
     }
@@ -87,6 +88,7 @@ export default function PlanejamentoProfessor() {
     <div className="min-h-screen bg-[#0F0F11] pb-12 text-zinc-100">
       <header className="border-b border-zinc-800 bg-[#18181B] px-4 py-5">
         <div className="mx-auto max-w-5xl">
+        <div data-ducks-branding="professor" className="mb-3"><BrandMark compact /></div>
           <Link href="/professor" className="inline-flex min-h-11 items-center gap-2 text-sm text-orange-400 hover:text-orange-300">
             <ArrowLeft aria-hidden="true" className="h-4 w-4" /> Voltar ao painel
           </Link>
@@ -97,10 +99,6 @@ export default function PlanejamentoProfessor() {
       </header>
 
       <main className="mx-auto max-w-5xl space-y-5 px-4 py-6">
-        <section role="note" className="flex items-start gap-3 rounded-xl border border-amber-500/30 bg-amber-500/5 p-4 text-xs text-amber-200">
-          <ShieldAlert aria-hidden="true" className="h-5 w-5 shrink-0" />
-          <p><strong>Modo demonstração.</strong> As missões 1 a 8 seguem o catálogo do Notion; alunos e dinâmicas são fictícios. O histórico fica somente neste navegador, sem autenticação ou sincronização com o Supabase.</p>
-        </section>
 
         <section className="grid gap-3 rounded-2xl border border-zinc-800 bg-[#18181B] p-4 sm:grid-cols-3">
           <div>
@@ -136,7 +134,7 @@ export default function PlanejamentoProfessor() {
         <section className="rounded-2xl border border-zinc-800 bg-[#18181B] p-4">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
             <div><h2 className="flex items-center gap-2 text-lg font-bold"><Library aria-hidden="true" className="h-5 w-5 text-[#FF6B00]" /> Dinâmicas disponíveis</h2><p className="mt-1 text-xs text-zinc-400">Filtro pelo programa {turma.programa.replace("_", " ")}. O catálogo nunca é esvaziado após o uso.</p></div>
-            <span className="rounded-lg bg-orange-500/10 px-3 py-1 text-xs font-bold text-[#FF6B00]">{banco.length} opções ilustrativas</span>
+            <span className="rounded-lg bg-orange-500/10 px-3 py-1 text-xs font-bold text-[#FF6B00]">{banco.length} opções disponíveis</span>
           </div>
           <fieldset className="grid gap-3 sm:grid-cols-2">
             <legend className="sr-only">Selecione uma dinâmica para associar à missão</legend>
@@ -180,11 +178,11 @@ export default function PlanejamentoProfessor() {
           ) : <p className="rounded-xl border border-dashed border-zinc-700 p-4 text-sm text-zinc-400">Nenhuma dinâmica pendente para esta missão. Selecione uma no catálogo acima.</p>}
           <div className="mt-4">
             <h3 className="mb-2 flex items-center gap-2 text-sm font-bold"><History aria-hidden="true" className="h-4 w-4" /> Histórico desta missão</h3>
-            {planosContexto.length === 0 ? <p className="text-xs text-zinc-500">Sem registros de demonstração ainda.</p> :
+            {planosContexto.length === 0 ? <p className="text-xs text-zinc-500">Nenhum registro até o momento.</p> :
               <div className="space-y-2">{[...planosContexto].reverse().map((p) => <div key={p.id} className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-zinc-900 p-3 text-xs"><span>{dinamicasDemo.find((d) => d.id === p.dinamicaId)?.nome}</span><span className={p.situacao === "REALIZADA" ? "text-emerald-400" : p.situacao === "CANCELADA" ? "text-zinc-500" : "text-amber-300"}>{p.situacao.toLowerCase()}</span></div>)}</div>}
           </div>
         </section>
-        <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-zinc-500"><span className="flex items-center gap-2"><Clock3 className="h-4 w-4" /> Contexto demonstrativo: semestre 2026.2</span><button type="button" onClick={reiniciar} className="inline-flex min-h-11 items-center gap-2 text-zinc-400 hover:text-zinc-200"><RefreshCcw className="h-4 w-4" /> Reiniciar dados fictícios</button></div>
+        <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-zinc-500"><span className="flex items-center gap-2"><Clock3 className="h-4 w-4" /> Planejamento · semestre 2026.2</span><button type="button" onClick={reiniciar} className="inline-flex min-h-11 items-center gap-2 text-zinc-400 hover:text-zinc-200"><RefreshCcw className="h-4 w-4" /> Limpar histórico</button></div>
         <p className="flex items-start gap-2 text-xs text-zinc-500"><Sparkles className="mt-0.5 h-4 w-4 shrink-0" /> Associar uma dinâmica à missão não altera automaticamente a missão atual da turma. Essa indicação é definida em “Missão da turma”, no Painel do Professor.</p>
       </main>
     </div>

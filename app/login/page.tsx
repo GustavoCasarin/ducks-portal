@@ -1,3 +1,4 @@
+import BrandMark from "@/components/BrandMark";
 import Link from "next/link";
 import { entrar } from "./actions";
 
@@ -8,7 +9,8 @@ export default async function Login({ searchParams }: { searchParams: Promise<{ 
   const configurado = !!process.env.NEXT_PUBLIC_SUPABASE_URL && !!process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
   return (
     <main className="mx-auto flex min-h-screen max-w-md flex-col justify-center bg-[#0F0F11] px-5 py-12 text-zinc-100">
-      <div className="mb-8 text-center"><p className="text-xs font-bold tracking-[.24em] text-[#FF6B00]">DUCKS JIU-JITSU</p><h1 className="mt-2 text-3xl font-black">A Jornada do Guerreiro</h1><p className="mt-2 text-sm text-zinc-400">Acesso exclusivo para famílias e equipe Ducks.</p></div>
+      <div className="mb-8 text-center">
+        <div data-ducks-branding="login" className="mb-4 flex justify-center"><BrandMark /></div><p className="text-xs font-bold tracking-[.24em] text-[#FF6B00]">DUCKS JIU-JITSU</p><h1 className="mt-2 text-3xl font-black">A Jornada do Guerreiro</h1><p className="mt-2 text-sm text-zinc-400">Acesso exclusivo para famílias e equipe Ducks.</p></div>
       <section className="space-y-5 rounded-2xl border border-zinc-800 bg-[#18181B] p-6">
         <h2 className="text-xl font-bold">Entrar no Portal</h2>
         {!configurado && <p className="rounded-lg border border-amber-600 p-3 text-sm text-amber-300">Ambiente ainda não configurado. Veja docs/INTEGRACAO_SUPABASE.md.</p>}
